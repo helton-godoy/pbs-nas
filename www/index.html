@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PBS-NAS Simulator</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background: #f5f5f5; }
+        .mock-container { border: 1px solid #ccc; background: white; padding: 15px; margin-bottom: 10px; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .mock-tbar { background: #eee; padding: 5px; margin-bottom: 10px; border-bottom: 1px solid #ddd; }
+        .mock-tbar button { margin-right: 5px; cursor: pointer; }
+        .mock-grid table { width: 100%; border-collapse: collapse; }
+        .mock-grid th, .mock-grid td { padding: 8px; text-align: left; border-bottom: 1px solid #ddd; }
+        .mock-window { box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+        h3 { margin-top: 0; }
+    </style>
+
+    <!-- Load Framework Mocks -->
+    <script src="proxmox-mocks.js"></script>
+
+    <!-- Load Application Code -->
+    <script src="config/SambaShareModel.js"></script>
+    <script src="config/AdJoinWindow.js"></script>
+    <script src="config/SambaEditWindow.js"></script>
+    <script src="config/SambaGlobalView.js"></script>
+    <script src="config/SambaView.js"></script>
+</head>
+<body>
+    <h1>Proxmox Backup Server - NAS Simulator</h1>
+    <div id="app-root"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Booting Simulator...');
+
+            // Instantiate the Main View
+            // In real app, this is done by the main layout container.
+            // We just render the SambaView directly.
+
+            const view = Ext.create('PBS.config.SambaView', {
+                renderTo: 'app-root' // Mock doesn't use this but we keep standard syntax intent
+            });
+
+            // Manually append to body because our mock Ext.create just returns an object with 'el'
+            document.getElementById('app-root').appendChild(view.el);
+        });
+    </script>
+</body>
+</html>

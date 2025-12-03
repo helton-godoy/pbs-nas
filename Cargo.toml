@@ -1,0 +1,20 @@
+[package]
+name = "proxmox-backup"
+version = "3.0.0-dev"
+edition = "2021"
+authors = ["Proxmox Support Team <support@proxmox.com>"]
+description = "Proxmox Backup Server"
+
+[dependencies]
+anyhow = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+nix = "0.26" # Required for permission handling in samba config
+openssl = "0.10" # Used for sha256 digest
+
+# Proxmox crates (Mocked versions or assumed local path in real build)
+proxmox-sys = "0.5"
+proxmox-router = "2.0"
+proxmox-schema = "2.0"
+proxmox-section-config = "1.0"
+pbs-api-types = "1.0"
