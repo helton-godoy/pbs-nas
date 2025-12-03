@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proxmox Backup Server - NAS Simulator</title>
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --pve-blue: #3892d3;
+            --pve-header-bg: #f5f5f5;
+            --pve-border: #d0d0d0;
+        }
+        body { font-family: 'Open Sans', Helvetica, Arial, sans-serif; padding: 20px; background: #e0e0e0; margin: 0; }
+
+        /* Layout Containers */
+        #app-root { max-width: 1200px; margin: 0 auto; background: white; box-shadow: 0 0 10px rgba(0,0,0,0.1); min-height: 600px; padding: 20px; }
+
+        .mock-container { border: 1px solid var(--pve-border); background: white; display: flex; flex-direction: column; position: relative; }
+        .mock-header { background: var(--pve-header-bg); padding: 10px; border-bottom: 1px solid var(--pve-border); display: flex; justify-content: space-between; align-items: center; }
+        .mock-header h3 { margin: 0; font-size: 14px; color: #333; }
+        .mock-close { cursor: pointer; font-size: 18px; color: #666; }
+
+        /* Toolbars */
+        .mock-tbar { padding: 5px; background: #fcfcfc; border-bottom: 1px solid var(--pve-border); }
+        .mock-btn { background: white; border: 1px solid #ccc; padding: 5px 10px; cursor: pointer; font-size: 12px; margin-right: 5px; border-radius: 2px; }
+        .mock-btn:hover { border-color: #aaa; background: #f0f0f0; }
+        .mock-btn.primary { background: var(--pve-blue); color: white; border-color: var(--pve-blue); }
+
+        /* Tabs */
+        .mock-tab-panel { border: none; }
+        .mock-tab-bar { display: flex; border-bottom: 1px solid var(--pve-blue); margin-bottom: 10px; }
+        .mock-tab { padding: 8px 15px; cursor: pointer; border: 1px solid transparent; border-bottom: none; margin-bottom: -1px; font-size: 13px; font-weight: bold; color: #555; }
+        .mock-tab.active { background: white; border-color: var(--pve-blue); border-top: 2px solid var(--pve-blue); color: #000; }
+        .mock-tab-content { padding: 10px; }
+        .mock-tab-pane { display: none; }
+        .mock-tab-pane.active { display: block; }
+
+        /* Grids */
+        .mock-grid { border: 1px solid var(--pve-border); }
+        .mock-grid table { width: 100%; border-collapse: collapse; font-size: 12px; }
+        .mock-grid thead { background: #f0f0f0; }
+        .mock-grid th { text-align: left; padding: 8px; border-bottom: 1px solid var(--pve-border); border-right: 1px solid #e0e0e0; font-weight: bold; color: #555; }
+        .mock-grid td { padding: 6px 8px; border-bottom: 1px solid #f0f0f0; }
+        .mock-grid tr:hover { background: #f9f9f9; cursor: pointer; }
+        .mock-grid tr.selected { background: #cfe9ff; }
+
+        /* Windows & Forms */
+        .mock-window { box-shadow: 0 5px 20px rgba(0,0,0,0.3); border-radius: 4px; min-width: 400px; }
+        .mock-field-wrap { margin-bottom: 10px; display: flex; align-items: center; }
+        .mock-field-wrap label { width: 120px; font-size: 12px; font-weight: bold; text-align: right; margin-right: 10px; color: #555; }
+        .mock-field-wrap input { flex: 1; padding: 5px; border: 1px solid #ccc; border-radius: 2px; }
+        .mock-display-field { font-size: 13px; }
+        .mock-footer { padding: 10px; border-top: 1px solid var(--pve-border); text-align: right; background: #f5f5f5; }
+
+        /* Utils */
+        .mock-mask { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,0.7); display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--pve-blue); z-index: 10; }
+    </style>
+
+    <!-- Mocks -->
+    <script src="proxmox-mocks.js"></script>
+
+    <!-- App Code -->
+    <script src="config/SambaShareModel.js"></script>
+    <script src="config/AdJoinWindow.js"></script>
+    <script src="config/SambaEditWindow.js"></script>
+    <script src="config/SambaGlobalView.js"></script>
+    <script src="config/SambaView.js"></script>
+</head>
+<body>
+    <h1><i class="fa fa-server"></i> PBS-NAS Simulator (Project IDX)</h1>
+    <p>Simulating Proxmox Backup Server v3.x environment</p>
+    <div id="app-root"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Booting Simulator...');
+
+            // Create main view
+            const view = Ext.create('PBS.config.SambaView', {
+                renderTo: 'app-root',
+                height: 600
+            });
+
+            // Render to DOM
+            document.getElementById('app-root').appendChild(view.el);
+        });
+    </script>
+</body>
+</html>
